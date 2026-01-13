@@ -1,0 +1,19 @@
+<p>chatbot works!</p>
+<div class="chat-container">
+    <div class="chat-card">
+        <div id="chat-display" class="chat-display">
+            <div *ngFor="let msg of messages" 
+                 [ngClass]="{'user-msg': msg.self, 'ai-msg': !msg.self}" 
+                 class="msg">
+                {{ msg.text }}
+            </div>
+        </div>
+        <div class="input-box">
+            <input type="text" 
+                   [(ngModel)]="userInput" 
+                   (keyup.enter)="sendMessage()" 
+                   placeholder="Ask me anything...">
+            <button (click)="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
